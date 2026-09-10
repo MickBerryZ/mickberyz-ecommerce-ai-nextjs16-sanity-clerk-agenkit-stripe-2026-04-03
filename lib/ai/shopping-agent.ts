@@ -1,14 +1,7 @@
 import { gateway, type Tool, ToolLoopAgent } from "ai";
-// import { type Tool, ToolLoopAgent } from "ai";
 import { searchProductsTool } from "./tools/search-products";
 import { createGetMyOrdersTool } from "./tools/get-my-orders";
 import { createOpenAI } from "@ai-sdk/openai";
-
-// Direct connection initialisation
-// const openai = createOpenAI({
-//   apiKey: process.env.OPENAI_API_KEY,
-//   baseURL: "https://api.openai.com/v1",
-// });
 
 interface ShoppingAgentOptions {
   userId: string | null;
@@ -211,7 +204,6 @@ export function createShoppingAgent({ userId }: ShoppingAgentOptions) {
 
   return new ToolLoopAgent({
     model: gateway("openai/gpt-4o-mini"),
-    // model: openai("gpt-4o"),
     instructions,
     tools,
   });
